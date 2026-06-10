@@ -1,0 +1,233 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPR - Dashboard Ligne d'Extrusion</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-slate-900 text-white shadow-md p-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-wide">TPR - Tunisie Profilés Aluminium</h1>
+                <p class="text-sm text-slate-400">Cartographie Industrielle & Analyse Fonctionnelle de la Ligne de Presse</p>
+            </div>
+            <span class="bg-blue-600 text-xs px-3 py-1 rounded-full font-semibold">Presse Rénovée (Revamping)</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-fit">
+            <h2 class="text-lg font-bold text-slate-900 mb-4 border-b pb-2 flex items-center gap-2">
+                <span>📊</span> Flux Séquentiel du Processus
+            </h2>
+            <div class="mermaid overflow-x-auto">
+                graph TD
+                    A[1. Table Chargement] --> B[2. Four à Billettes]
+                    B --> C[3. Cisaille à Chaud]
+                    C --> D[4. Chargeur / STAG11]
+                    D --> E[5. Presse & Coulisseau]
+                    E --> F[6. Table de Sortie]
+                    F --> G[7. Pullers & Scie Suiveuse]
+                    G --> H[8. Banc de Traction]
+                    H --> I[9. Table de Transfert]
+                    I --> J[10. Scie de Débitage]
+                    J --> K[11. Stacker / Empileur]
+                    K --> L[12. Robot de Transfert]
+                    L --> M[13. Fours de Revenu]
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span>⚙️</span> Analyse Fonctionnelle des Équipements
+            </h2>
+            
+            <input type="text" id="searchBar" onkeyup="filterEquipments()" placeholder="Rechercher un équipement (ex: Presse, Four, Vérin)..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+
+            <div id="equipmentGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">1. Table de Chargement</h3>
+                        <span class="text-xs bg-sky-100 text-sky-800 px-2 py-0.5 rounded">Préparation</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Stocker, isoler, brosser et transférer les billettes.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> 4 bras mécaniques (2 vérins hydr. ≥ 100 bar), 2 bras amortisseurs (2 vérins pneum. 6 bar), convoyeur à rouleaux (moteur hydr.), brosses rotatives, aspirateur cyclonique.</div>
+                        <div>📡 <strong>Contrôle :</strong> Capteurs laser de présence et 2 capteurs laser émetteur-récepteur pour calcul de longueur.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">2. Four à Billettes</h3>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Thermique</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Chauffage progressif homogène jusqu'à 480°C.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> 6 zones indépendantes, brûleurs à gaz, électrovannes, portes d'accès par vérins pneumatiques.</div>
+                        <div>📡 <strong>Contrôle :</strong> 2 Thermocouples par zone (principal + contrôle) reliés aux automates de régulation.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">3. Cisaille à Chaud</h3>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Mécanique</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Sectionner la billette chaude pour obtenir le lopin de dimension requise.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Pince fixe, pince mobile entraînée par vérin hydraulique, vérin d'expulsion, vérin de répulsion du culot.</div>
+                        <div>📡 <strong>Contrôle :</strong> Capteur laser de mesure de longueur en temps réel pour l'arrêt du pousseur.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">4. Chargeur & Lubrificateur</h3>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Manutention</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Insérer le lopin dans l'axe de la presse et lubrifier les faces.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Moteur électrique sur rail, bras extensible par vérin, vérin de lubrification latérale (STAG11), 2 vérins pneumatiques de maintien.</div>
+                        <div>📡 <strong>Contrôle :</strong> Capteur à galet de mesure de longueur, capteurs de fin de course de trajectoire.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">5. Presse d'Extrusion</h3>
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded">Force majeure</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Compression hydraulique du lopin à travers la filière.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Piston principal, 2 vérins latéraux, conteneur chauffé (résistances en triangle), 3 moteurs principaux avec variateurs (vitesse variable, économie d'énergie), 2 moteurs auxiliaires.</div>
+                        <div>📡 <strong>Contrôle :</strong> Consigne conteneur à 420°C via sondes d'intensité triphasée, 2 capteurs de position du conteneur.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">6. Coulisseau & Filière</h3>
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded">Outillage</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Support, changement rapide et verrouillage de la filière.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Vérin hydraulique/pneumatique pour translation transversale, moteur électrique longitudinal, chapeau de serrage étanche.</div>
+                        <div>⚠️ <strong>Note Rapport :</strong> Attention au risque de formation de chapeaux en cas de désalignement Piston/Conteneur.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">7. Table de Sortie & Refroidissement</h3>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">Transtic</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Guider le profilé chaud et appliquer un choc thermique de trempe.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Rouleaux alignés, rampes de refroidissement configurables par air forcé ou eau pulvérisée (descente à ~50°C).</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">8. Pullers & Scie Suiveuse</h3>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">Traction</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Tirer le profilé de façon rectiligne et couper à la volée en continu.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Pinces de serrage (vérins), moteurs électriques régulés par variateurs, moteur de déplacement longitudinal de la scie, moteur de la lame.</div>
+                        <div>📡 <strong>Contrôle :</strong> Asservissement strict sur la vitesse d'extrusion réelle. Synchronisation précise pour coupes (ex: 50m).</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">9. Banc de Traction (Étirage)</h3>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">Finition</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Éliminer les déformations résiduelles en étirant le profilé à froid.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Mors fixe, mors mobile sur chaîne mécanique, vérins pneumatiques d'escamotage des obstacles de table lors du passage du mors.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">10. Table de Transfert</h3>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Manutention</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Déplacer transversalement la nappe de profilés et parfaire le refroidissement.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> 5 lignes de tapis roulants indépendants (moteurs synchrones), 5 ventilateurs supérieurs principaux, ventilateurs inférieurs, vérins pneumatiques de levage pour éviter les frictions.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">11. Scie de Débitage</h3>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Finition</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Coupe finale des profilés aux dimensions commerciales demandées.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Lame circulaire motorisée, brides mécaniques de serrage des profilés, système motorisé d'aspiration industrielle des copeaux et bavures.</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">12. Stacker (Empileur)</h3>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Conditionnement</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Aligner, empiler et insérer automatiquement les intercalaires de séparation.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Table à rouleaux motorisée, limiteur bidirectionnel (4 vérins pneumatiques + guidage moteur), vérin de levage de table, pinces à intercalaires pneumatiques, 2 moteurs d'équipage mobile.</div>
+                        <div>📡 <strong>Contrôle :</strong> 3 capteurs de fin de course pour alignement parfait dans les "praticables".</div>
+                    </div>
+                </div>
+
+                <div class="equip-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-300 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">13. Fours de Revenu & Robot</h3>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Thermique</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-3"><strong>Fonction :</strong> Durcissement structural par cuisson contrôlée à 185°C.</p>
+                    <div class="text-xs space-y-1 bg-gray-50 p-2 rounded">
+                        <div>🔧 <strong>Actionneurs :</strong> Robot de manutention cartésien (2 moteurs), réseau de 6 convoyeurs indépendants, 3 brûleurs à gaz supérieur, turbine géante de brassage, porte motorisée équilibrée par contrepoids.</div>
+                        <div>📡 <strong>Contrôle :</strong> 3 sondes de température réparties (ouverture, milieu, fermeture) pour éviter les points chauds, 2 capteurs de fin de course à galets d'étanchéité.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs border-t border-slate-800 mt-12">
+        Rapport de stage d'intégration - TPR Aluminium | Réalisé avec Mermaid.js & Tailwind CSS
+    </footer>
+
+    <script>
+        function filterEquipments() {
+            let input = document.getElementById('searchBar').value.toLowerCase();
+            let cards = document.getElementsByClassName('equip-card');
+            
+            for (let i = 0; i < cards.length; i++) {
+                if (cards[i].innerText.toLowerCase().includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
